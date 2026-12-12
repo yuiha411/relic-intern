@@ -119,5 +119,9 @@
     el.insertAdjacentHTML("afterbegin", Art.avatar({ equipped: eq, form: o.form || "sprout", mood: o.mood || "normal" }));
   });
 </script>
+<script>
+  // ?motion のときだけ動画用のアニメーションを読み込む
+  if (location.search.includes("motion")) document.write('<script src="motion.js"><\/script>');
+</script>
 </body>
 </html>
