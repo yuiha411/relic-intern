@@ -25,7 +25,8 @@ function encode(file) {
 }
 
 (async () => {
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "kq-video-"));
+  const reuse = process.env.CLIPS;
+  const tmp = reuse || fs.mkdtempSync(path.join(os.tmpdir(), "kq-video-"));
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   await p.goto("file://" + path.join(__dirname, "university.html") + "?motion");
@@ -39,6 +40,7 @@ function encode(file) {
     const dur = Math.max(anim, nl ? LEAD + nl + TAIL + XF : 0);
     await p.waitForTimeout(100);
     const file = path.join(tmp, id + ".mp4");
+    if (reuse && fs.existsSync(file)) { clips.push(file); durs.push(dur); continue; }
     const ff = encode(file);
     const n = Math.round(dur * FPS);
     for (let f = 0; f < n; f++) {
@@ -72,17 +74,19 @@ function encode(file) {
     }
     start += durs[k] - XF;
   });
-  if (voices.length) filter += `[${audioIdx}:a]${voices.join("")}amix=inputs=${voices.length + 1}:normalize=0[aout];`;
+  const total = durs.reduce((a, b) => a + b, 0) - XF * (clips.length - 1);
+  filter += `[${audioIdx}:a]atrim=0:${total.toFixed(3)}[sil];`; // 無音を動画の長さで止める
+  if (voices.length) filter += `[sil]${voices.join("")}amix=inputs=${voices.length + 1}:normalize=0[aout];`;
   for (let k = 1; k < clips.length; k++) {
     offset += durs[k - 1] - XF;
     const out = k === clips.length - 1 ? "vout" : `x${k}`;
     filter += `[${prev}][${k}:v]xfade=transition=${TRANS[(k - 1) % TRANS.length]}:duration=${XF}:offset=${offset.toFixed(3)}[${out}];`;
     prev = out;
   }
-  args.push("-filter_complex", filter.replace(/;$/, ""), "-map", "[vout]", "-map", voices.length ? "[aout]" : `${audioIdx}:a`, "-shortest",
+  args.push("-filter_complex", filter.replace(/;$/, ""), "-map", "[vout]", "-map", voices.length ? "[aout]" : "[sil]",
     "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-r", String(FPS),
     "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", OUT);
   execFileSync("ffmpeg", args, { stdio: "inherit" });
-  fs.rmSync(tmp, { recursive: true, force: true });
+  if (!reuse) fs.rmSync(tmp, { recursive: true, force: true });
   console.log("saved: " + OUT);
 })();
