@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>課題クエスト - 提出管理</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>📚 課題クエスト</h1>
+    <p class="today" id="today"></p>
+  </header>
+
+  <main>
+    <!-- 期限警告 -->
+    <section id="alerts" class="alerts" aria-live="polite"></section>
+
+    <!-- 今日提出するべき課題 -->
+    <section class="card">
+      <h2>🔥 今日提出するべき課題</h2>
+      <ul id="today-list" class="task-list"></ul>
+      <p id="today-empty" class="empty">今日締切の課題はありません 🎉</p>
+    </section>
+
+    <!-- 課題登録 -->
+    <section class="card">
+      <h2>➕ 課題を登録</h2>
+      <form id="task-form" class="task-form">
+        <label>
+          <span>課題名 <span class="req">*</span></span>
+          <input type="text" id="title" required maxlength="100" placeholder="例：社会学レポート第3回" />
+        </label>
+        <label>
+          科目名
+          <input type="text" id="subject" maxlength="50" placeholder="例：社会学概論" />
+        </label>
+        <label>
+          <span>提出期限 <span class="req">*</span></span>
+          <input type="datetime-local" id="deadline" required />
+        </label>
+        <button type="submit" class="btn primary">登録する</button>
+      </form>
+    </section>
+
+    <!-- 課題一覧 -->
+    <section class="card">
+      <div class="list-header">
+        <h2>📋 課題一覧</h2>
+        <div class="filters" role="tablist">
+          <button class="filter active" data-filter="active">未提出</button>
+          <button class="filter" data-filter="done">提出済み</button>
+          <button class="filter" data-filter="all">すべて</button>
+        </div>
+      </div>
+      <ul id="all-list" class="task-list"></ul>
+      <p id="all-empty" class="empty">課題はありません</p>
+    </section>
+  </main>
+
+  <template id="task-template">
+    <li class="task">
+      <div class="task-main">
+        <div class="task-title"></div>
+        <div class="task-meta">
+          <span class="task-subject"></span>
+          <span class="task-deadline"></span>
+          <span class="badge"></span>
+        </div>
+      </div>
+      <div class="task-actions">
+        <select class="status-select" aria-label="提出状況">
+          <option value="todo">未着手</option>
+          <option value="doing">作業中</option>
+          <option value="done">提出済み</option>
+        </select>
+        <button class="btn complete">✅ 完了</button>
+        <button class="btn delete" aria-label="削除">🗑</button>
+      </div>
+    </li>
+  </template>
+
+  <script src="tasks.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

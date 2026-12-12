@@ -1,0 +1,99 @@
+:root {
+  --bg: #f4f6fb;
+  --card: #fff;
+  --text: #222;
+  --muted: #777;
+  --primary: #4f6df5;
+  --overdue: #d93838;
+  --urgent: #f06a1d;
+  --soon: #e0a800;
+  --done: #2e9e5b;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+.app-header {
+  background: linear-gradient(135deg, #4f6df5, #8a5cf6);
+  color: #fff;
+  padding: 16px 20px;
+}
+.app-header h1 { margin: 0; font-size: 1.5rem; }
+.today { margin: 4px 0 0; opacity: .9; }
+main { max-width: 760px; margin: 0 auto; padding: 16px; }
+.card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.06);
+}
+.card h2 { margin: 0 0 12px; font-size: 1.1rem; }
+
+.alerts { display: grid; gap: 8px; margin-bottom: 16px; }
+.alert { padding: 10px 14px; border-radius: 8px; font-weight: bold; color: #fff; }
+.alert-overdue { background: var(--overdue); }
+.alert-urgent { background: var(--urgent); }
+.alert-soon { background: var(--soon); color: #333; }
+
+.task-form { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
+.task-form label { display: flex; flex-direction: column; gap: 4px; font-size: .9rem; }
+.task-form label:first-child { grid-column: 1 / -1; }
+.task-form input { padding: 8px; border: 1px solid #ccd; border-radius: 6px; font-size: 1rem; }
+.task-form button { grid-column: 1 / -1; }
+.req { color: var(--overdue); }
+
+.btn {
+  border: none; border-radius: 6px; padding: 8px 12px;
+  cursor: pointer; font-size: .9rem; background: #eee;
+}
+.btn.primary { background: var(--primary); color: #fff; font-size: 1rem; }
+.btn.complete { background: var(--done); color: #fff; }
+.btn.delete { background: transparent; }
+.btn:hover { filter: brightness(.95); }
+
+.list-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.list-header h2 { margin: 0; }
+.filters { display: flex; gap: 4px; }
+.filter { border: 1px solid #ccd; background: #fff; border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.filter.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+.task-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+.task {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 10px 12px; border-radius: 8px; background: #fafbff;
+  border-left: 5px solid #ccd; flex-wrap: wrap;
+}
+.task.level-overdue { border-left-color: var(--overdue); background: #fff1f1; }
+.task.level-urgent { border-left-color: var(--urgent); background: #fff5ec; }
+.task.level-soon { border-left-color: var(--soon); background: #fffbe6; }
+.task.level-done { border-left-color: var(--done); opacity: .7; }
+.task.level-done .task-title { text-decoration: line-through; }
+.task-title { font-weight: bold; }
+.task-meta { display: flex; gap: 8px; flex-wrap: wrap; font-size: .85rem; color: var(--muted); margin-top: 2px; }
+.task-subject { background: #e8ecff; color: #3a4fb8; padding: 0 6px; border-radius: 4px; }
+.badge { padding: 0 6px; border-radius: 4px; color: #fff; font-weight: bold; }
+.level-overdue .badge { background: var(--overdue); }
+.level-urgent .badge { background: var(--urgent); }
+.level-soon .badge { background: var(--soon); color: #333; }
+.level-done .badge { background: var(--done); }
+.task-actions { display: flex; gap: 6px; align-items: center; }
+.status-select { padding: 6px; border-radius: 6px; border: 1px solid #ccd; }
+[hidden] { display: none !important; }
+.empty { color: var(--muted); text-align: center; margin: 12px 0 0; }
+
+.toast {
+  position: fixed; left: 50%; bottom: 32px; transform: translateX(-50%);
+  background: var(--done); color: #fff; padding: 12px 20px; border-radius: 999px;
+  font-weight: bold; box-shadow: 0 4px 12px rgba(0,0,0,.2);
+  animation: pop .3s ease-out;
+}
+@keyframes pop { from { transform: translate(-50%, 20px); opacity: 0; } }
+
+@media (max-width: 520px) {
+  .task-form { grid-template-columns: 1fr; }
+  .task-actions { width: 100%; justify-content: flex-end; }
+}
