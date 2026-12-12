@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>課題クエスト TikTok スライド</title>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #ddd; font-family: "M PLUS Rounded 1c", sans-serif; color: #5a4636; }
+  .slide {
+    width: 1080px; height: 1920px; position: relative; overflow: hidden; margin-bottom: 20px;
+    background:
+      radial-gradient(circle at 8% 6%, #ffe3ec 0 160px, transparent 161px),
+      radial-gradient(circle at 96% 30%, #e3f6ff 0 140px, transparent 141px),
+      radial-gradient(circle at 4% 78%, #e6f9ef 0 180px, transparent 181px),
+      #fff8ef;
+    /* TikTok の文字・ボタンに隠れないよう、下と右を広めに空ける */
+    padding: 170px 150px 380px 90px;
+    display: flex; flex-direction: column;
+  }
+  .page { position: absolute; top: 70px; left: 90px; font-size: 34px; font-weight: 800; color: #e07a5f; background: #fff; border-radius: 999px; padding: 6px 26px; border: 5px solid #f1e4d6; }
+  .logo { position: absolute; top: 70px; right: 150px; font-size: 34px; font-weight: 800; color: #e07a5f; }
+  h1 { font-size: 96px; line-height: 1.3; margin: 40px 0 30px; font-weight: 800; }
+  h2 { font-size: 76px; line-height: 1.3; margin: 30px 0 30px; font-weight: 800; }
+  .mark { background: linear-gradient(transparent 60%, #ffd166 60%); }
+  .pink { color: #ff6f91; }
+  .green { color: #3f8f55; }
+  p.lead { font-size: 46px; line-height: 1.6; margin: 0 0 30px; font-weight: 700; }
+  .card { background: #fff; border-radius: 48px; border: 6px solid #f1e4d6; box-shadow: 0 12px 0 #f1e4d6; padding: 40px 46px; margin-bottom: 36px; }
+  .card.big { font-size: 46px; font-weight: 800; line-height: 1.55; }
+  .row { display: flex; align-items: center; gap: 30px; }
+  .avatar { width: 380px; }
+  .avatar svg, .plant svg { width: 100%; display: block; }
+  .bubble { position: relative; background: #fff; border-radius: 48px; padding: 34px 40px; font-size: 46px; font-weight: 800; line-height: 1.5; box-shadow: 0 10px 0 #f1e4d6; border: 6px solid #f1e4d6; }
+  .center { text-align: center; }
+  .grow { flex: 1; }
+  ul.check { list-style: none; padding: 0; margin: 0; }
+  ul.check li { font-size: 48px; font-weight: 800; padding: 26px 0; border-bottom: 5px dashed #f1e4d6; display: flex; gap: 24px; align-items: center; }
+  ul.check li:last-child { border: none; }
+  .circle { width: 78px; height: 78px; border-radius: 50%; border: 7px solid #e6d3c0; flex: none; display: flex; align-items: center; justify-content: center; font-size: 50px; color: #fff; }
+  .circle.on { background: #7fd8be; border-color: #5dbf9f; }
+  .coin { color: #c79100; margin-left: auto; font-size: 46px; }
+  .table { width: 100%; border-collapse: collapse; font-size: 46px; font-weight: 800; }
+  .table td { padding: 26px 10px; border-bottom: 5px dashed #f1e4d6; }
+  .table td:last-child { text-align: right; color: #c79100; white-space: nowrap; }
+  .table tr:last-child td { border: none; }
+  .avatars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .avatars .a { background: #fff; border-radius: 36px; border: 6px solid #f1e4d6; padding: 16px 10px 20px; text-align: center; font-size: 36px; font-weight: 800; }
+  .avatars .a svg { width: 100%; }
+  .plants { display: flex; align-items: flex-end; justify-content: space-between; }
+  .plants div { width: 23%; text-align: center; font-size: 36px; font-weight: 800; }
+  .plants svg { width: 100%; }
+  .arrow { font-size: 60px; color: #e2cdb9; align-self: center; }
+  .rank li { display: flex; align-items: center; gap: 26px; font-size: 48px; font-weight: 800; padding: 16px 30px; margin-bottom: 18px; background: #fff; border-radius: 36px; border: 6px solid #f1e4d6; }
+  .rank { list-style: none; padding: 0; margin: 0; }
+  .rank .n { width: 70px; font-size: 56px; }
+  .rank .av { width: 130px; }
+  .rank .val { margin-left: auto; }
+  .rank li.me { border-color: #ffc2d3; background: #fff1f5; }
+  .tag { display: inline-block; background: #ff8fab; color: #fff; border-radius: 999px; padding: 8px 30px; font-size: 40px; font-weight: 800; margin-bottom: 10px; }
+  .phone { width: 560px; border-radius: 70px; border: 18px solid #5a4636; overflow: hidden; box-shadow: 0 30px 60px rgba(90,70,54,.25); background: #fff; }
+  .phone img { width: 100%; display: block; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+  .pill { background: #fff; border-radius: 36px; border: 6px solid #f1e4d6; padding: 30px; font-size: 44px; font-weight: 800; line-height: 1.5; }
+  .pill b { display: block; font-size: 52px; white-space: nowrap; color: #e07a5f; }
+  .cta { background: #ffb4a2; color: #fff; border-radius: 999px; padding: 34px; text-align: center; font-size: 56px; font-weight: 800; box-shadow: 0 14px 0 #e98c77; }
+</style>
+</head>
+<body>
+
+<!-- 1. 表紙 -->
+<section class="slide" id="s1">
+  <div class="logo">🌱 課題クエスト</div>
+  <h1 style="margin-top:60px">課題、<br>また<span class="mark">先延ばし</span><br>してない…？</h1>
+  <p class="lead">大学1〜2年生のための<br>「育てる」課題管理アプリを考えました</p>
+  <div class="row" style="margin-top:auto">
+    <div class="avatar" data-avatar='{"mood":"worried"}'></div>
+    <div class="bubble grow">レポートが<br>たまってる〜💦</div>
+  </div>
+</section>
+
+<!-- 2. 悩み -->
+<section class="slide" id="s2">
+  <div class="page">1 / 7</div><div class="logo">🌱 課題クエスト</div>
+  <h2>こんな人、<br>いませんか？</h2>
+  <div class="card big">📚 授業が多くて、課題が<span class="pink">週5件以上</span></div>
+  <div class="card big">😵 何が残っているかは分かるのに、<span class="pink">手をつけられない</span></div>
+  <div class="card big">🌸 大学に入ったばかりで、課題の進め方に<span class="pink">まだ慣れていない</span></div>
+  <p class="lead center" style="margin-top:20px">→ 気づいたら締切ギリギリ…</p>
+</section>
+
+<!-- 3. 解決 -->
+<section class="slide" id="s3">
+  <div class="page">2 / 7</div><div class="logo">🌱 課題クエスト</div>
+  <h2>開いた瞬間、<br><span class="mark">のこりの課題</span>が<br>ぜんぶ見える</h2>
+  <div class="card">
+    <ul class="check">
+      <li><span class="circle on">✓</span>統計学 演習問題<span class="coin">🪙+30</span></li>
+      <li><span class="circle"></span>社会学レポート<span class="coin">🪙+15</span></li>
+      <li><span class="circle"></span>ゼミ発表スライド<span class="coin">🪙+20</span></li>
+    </ul>
+  </div>
+  <p class="lead">終わったら<span class="pink">チェック✓</span>するだけ。<br>そのたびに<span class="pink">コイン</span>がもらえる！</p>
+  <div class="row" style="margin-top:10px">
+    <div class="avatar" style="width:300px" data-avatar='{"mood":"happy"}'></div>
+    <div class="bubble grow">やった〜！<br>🪙30枚ゲット！</div>
+  </div>
+</section>
+
+<!-- 4. コイン -->
+<section class="slide" id="s4">
+  <div class="page">3 / 7</div><div class="logo">🌱 課題クエスト</div>
+  <h2><span class="mark">早く終わらせるほど</span><br>コインが増える🪙</h2>
+  <div class="card">
+    <table class="table">
+      <tr><td>期限をすぎてから</td><td>5枚</td></tr>
+      <tr><td>期限内に提出</td><td>15枚</td></tr>
+      <tr><td>1日以上前に提出</td><td>20枚</td></tr>
+      <tr><td>3日以上前に提出</td><td>30枚</td></tr>
+      <tr><td>🔥 連続で提出すると</td><td>ボーナス</td></tr>
+    </table>
+  </div>
+  <p class="lead">「どうせやるなら早く」が<br>自然と身につく✨</p>
+</section>
+
+<!-- 5. アバター -->
+<section class="slide" id="s5">
+  <div class="page">4 / 7</div><div class="logo">🌱 課題クエスト</div>
+  <h2>コインで<br><span class="mark">アバターをきせかえ</span></h2>
+  <div class="avatars">
+    <div class="a" data-avatar='{"equipped":{"color":"color-peach","hat":"hat-ribbon"},"mood":"happy"}'>リボン</div>
+    <div class="a" data-avatar='{"equipped":{"color":"color-sky","hat":"hat-grad","glasses":"glasses-sun"},"form":"leaf"}'>角帽</div>
+    <div class="a" data-avatar='{"equipped":{"color":"color-mint","hat":"hat-beret","glasses":"glasses-round"},"form":"leaf","mood":"happy"}'>ベレー帽</div>
+    <div class="a" data-avatar='{"equipped":{"color":"color-lemon","hat":"hat-crown"},"form":"flower","mood":"happy"}'>おうかん</div>
+    <div class="a" data-avatar='{"form":"flower","mood":"happy"}'>おはな<br>フォーム</div>
+    <div class="a" data-avatar='{"form":"sprout"}'>めばえ<br>フォーム</div>
+  </div>
+  <p class="lead" style="margin-top:36px">おやつをあげると<span class="pink">レベルアップ</span>、<br>見た目も<span class="pink">進化</span>するよ</p>
+</section>
+
+<!-- 6. 植物 -->
+<section class="slide" id="s6">
+  <div class="page">5 / 7</div><div class="logo">🌱 課題クエスト</div>
+  <h2>提出するたび<br><span class="mark green">植物が育つ🌱</span></h2>
+  <div class="card plants">
+    <div data-plant="1">1件</div><span class="arrow">›</span>
+    <div data-plant="3">6件</div><span class="arrow">›</span>
+    <div data-plant="5">15件</div><span class="arrow">›</span>
+    <div data-plant="7">30件</div>
+  </div>
+  <div class="two">
+    <div class="pill"><b>🔥 連続日数</b>毎日続けて記録更新</div>
+    <div class="pill"><b>🏅 実績</b>はじめの一歩、1週間連続…</div>
+  </div>
+  <p class="lead" style="margin-top:36px">がんばった記録が<br>ひと目でわかる</p>
+</section>
+
+<!-- 7. ランキング -->
+<section class="slide" id="s7">
+  <div class="page">6 / 7</div><div class="logo">🌱 課題クエスト</div>
+  <h2><span class="mark">全国の大学生</span>と<br>ランキング🏆</h2>
+  <ul class="rank">
+    <li><span class="n">🥇</span><span class="av" data-avatar='{"equipped":{"color":"color-peach","hat":"hat-crown","glasses":"glasses-round"},"form":"flower","mood":"happy"}'></span>ゆい<span class="val">9件</span></li>
+    <li><span class="n">🥈</span><span class="av" data-avatar='{"equipped":{"color":"color-sky","hat":"hat-grad","glasses":"glasses-sun"},"form":"flower"}'></span>けんた<span class="val">7件</span></li>
+    <li><span class="n">🥉</span><span class="av" data-avatar='{"equipped":{"color":"color-mint","hat":"hat-beret"},"form":"leaf","mood":"happy"}'></span>あおい<span class="val">6件</span></li>
+    <li class="me"><span class="n">5</span><span class="av" data-avatar='{"mood":"normal"}'></span>あなた<span class="val">3件</span></li>
+  </ul>
+  <p class="lead" style="margin-top:20px">アバターが豪華な人ほど<br>課題をやってる！<br>「友達はもう終わってる…やらなきゃ」</p>
+</section>
+
+<!-- 8. 大学 -->
+<section class="slide" id="s8">
+  <div class="page">7 / 7</div><div class="logo">🌱 課題クエスト</div>
+  <h2>大学といっしょに、<br><span class="mark">学生を支える</span></h2>
+  <p class="lead">大学が導入して、<span class="pink">学生は無料</span>で使える形をめざしています</p>
+  <div class="card big">🎓 単位を落とす1〜2年生が減る</div>
+  <div class="card big">⭐ 学生を支える大学として人気が集まる</div>
+  <div class="card big">🗂 学生課の手間が減る</div>
+</section>
+
+<!-- 9. しめ -->
+<section class="slide" id="s9">
+  <div class="logo">🌱 課題クエスト</div>
+  <h1 class="center" style="margin-top:80px">課題を、<br><span class="mark">育てる</span>習慣に。</h1>
+  <div class="avatar" style="width:520px;margin:20px auto 0" data-avatar='{"equipped":{"color":"color-peach","hat":"hat-ribbon"},"form":"flower","mood":"happy"}'></div>
+  <p class="lead center" style="margin-top:30px">こんなアプリ、使ってみたい？<br>コメントで教えてね💬</p>
+</section>
+
+<script src="../../src/art.js"></script>
+<script>
+  document.querySelectorAll("[data-avatar]").forEach(el => {
+    const o = JSON.parse(el.dataset.avatar);
+    const eq = Object.assign({ color: "color-white", hat: "hat-none", glasses: "glasses-none" }, o.equipped || {});
+    el.insertAdjacentHTML("afterbegin", Art.avatar({ equipped: eq, form: o.form || "sprout", mood: o.mood || "normal" }));
+  });
+  document.querySelectorAll("[data-plant]").forEach(el => el.insertAdjacentHTML("afterbegin", Art.plant(+el.dataset.plant)));
+</script>
+</body>
+</html>
