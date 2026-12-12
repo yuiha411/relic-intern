@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>課題クエスト 大学向け TikTok 広告</title>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="slides.css">
+</head>
+<body>
+
+<!-- 1. 表紙 -->
+<section class="slide biz" id="u1">
+  <div class="logo">🌱 課題クエスト</div>
+  <div class="for">大学の教職員のみなさまへ</div>
+  <h1 style="font-size:80px">1年生の<br><span class="mark">「単位を落とす」</span>は、<br>課題の先延ばしから<br>始まっていませんか？</h1>
+  <div class="row" style="margin-top:auto">
+    <div class="avatar" style="width:330px" data-avatar='{"mood":"worried"}'></div>
+    <div class="bubble grow">課題が多すぎて<br>手がつかない…💦</div>
+  </div>
+</section>
+
+<!-- 2. 課題 -->
+<section class="slide biz" id="u2">
+  <div class="page">1 / 5</div><div class="logo">🌱 課題クエスト</div>
+  <h2>つまずきは、<br><span class="mark">こうして起きる</span></h2>
+  <div class="flow">
+    <div class="step">📚 1〜2年生は授業が多く、<br>課題が<span class="pink">週5件以上</span></div>
+    <div class="down">▼</div>
+    <div class="step">🌸 大学に入ったばかりで、<br>課題の進め方に<span class="pink">慣れていない</span></div>
+    <div class="down">▼</div>
+    <div class="step">😵 残っているのは分かるのに、<br><span class="pink">先延ばし</span>してしまう</div>
+    <div class="down">▼</div>
+    <div class="step bad">⚠️ 未提出が重なり、単位を落とす</div>
+  </div>
+</section>
+
+<!-- 3. 解決 -->
+<section class="slide biz" id="u3">
+  <div class="page">2 / 5</div><div class="logo">🌱 課題クエスト</div>
+  <h2>課題を<span class="mark">「育てるゲーム」</span><br>に変えるアプリ</h2>
+  <div class="card">
+    <ul class="check">
+      <li><span class="circle on">✓</span>統計学 演習問題<span class="coin">🪙+30</span></li>
+      <li><span class="circle"></span>社会学レポート<span class="coin">🪙+15</span></li>
+    </ul>
+  </div>
+  <p class="lead">開いた瞬間に、<br>のこりの課題がぜんぶ見える。<br>終わったらチェック✓<br><span class="pink">早く終わらせるほどコインが多い</span></p>
+  <div class="feat">
+    <div data-avatar='{"equipped":{"color":"color-peach","hat":"hat-ribbon"},"mood":"happy"}'>アバターを<br>きせかえ</div>
+    <div data-plant="6">提出数で<br>植物が育つ</div>
+    <div><div style="font-size:150px;line-height:1.3">🏆</div>全国<br>ランキング</div>
+  </div>
+</section>
+
+<!-- 4. メリット -->
+<section class="slide biz" id="u4">
+  <div class="page">3 / 5</div><div class="logo">🌱 課題クエスト</div>
+  <h2>大学にとっての<br><span class="mark">メリット</span></h2>
+  <div class="merit"><span class="ic">🎓</span>単位を落とす・留年する<br>1〜2年生を減らす</div>
+  <div class="merit"><span class="ic">🔍</span>つまずきそうな学生に<br>早く気づける</div>
+  <div class="merit"><span class="ic">🗂</span>学生課の手間・人手を減らす</div>
+  <div class="merit"><span class="ic">⭐</span>「学生を支える大学」として<br>受験生に選ばれる</div>
+</section>
+
+<!-- 5. 導入の形 -->
+<section class="slide biz" id="u5">
+  <div class="page">4 / 5</div><div class="logo">🌱 課題クエスト</div>
+  <h2>導入のかたち</h2>
+  <div class="model">
+    <div><b>🏫</b>大学が<br>契約</div>
+    <div><b>📱</b>学生は<br>無料で使える</div>
+  </div>
+  <div class="card big">スマホでURLを開くだけ。<br>インストール不要ではじめられます</div>
+  <p class="lead">新入生ガイダンスで紹介するだけで、<br>入学直後から使ってもらえます</p>
+</section>
+
+<!-- 6. CTA -->
+<section class="slide biz" id="u6">
+  <div class="page">5 / 5</div><div class="logo">🌱 課題クエスト</div>
+  <h1 class="center" style="margin-top:40px;font-size:86px">学生の<br><span class="mark">「提出できた！」</span>を<br>いっしょに<br>増やしませんか？</h1>
+  <div class="avatar" style="width:440px;margin:10px auto 0" data-avatar='{"equipped":{"color":"color-sky","hat":"hat-grad"},"form":"flower","mood":"happy"}'></div>
+  <div class="cta" style="margin-top:30px">導入を検討いただける<br>大学を募集しています</div>
+  <p class="lead center" style="margin-top:34px">お問い合わせはプロフィールから</p>
+</section>
+
+<script src="../../src/art.js"></script>
+<script>
+  document.querySelectorAll("[data-avatar]").forEach(el => {
+    const o = JSON.parse(el.dataset.avatar);
+    const eq = Object.assign({ color: "color-white", hat: "hat-none", glasses: "glasses-none" }, o.equipped || {});
+    el.insertAdjacentHTML("afterbegin", Art.avatar({ equipped: eq, form: o.form || "sprout", mood: o.mood || "normal" }));
+  });
+  document.querySelectorAll("[data-plant]").forEach(el => el.insertAdjacentHTML("afterbegin", Art.plant(+el.dataset.plant)));
+</script>
+</body>
+</html>

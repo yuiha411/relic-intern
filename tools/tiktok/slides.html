@@ -4,67 +4,7 @@
 <meta charset="UTF-8">
 <title>課題クエスト TikTok スライド</title>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
-<style>
-  * { box-sizing: border-box; }
-  body { margin: 0; background: #ddd; font-family: "M PLUS Rounded 1c", sans-serif; color: #5a4636; }
-  .slide {
-    width: 1080px; height: 1920px; position: relative; overflow: hidden; margin-bottom: 20px;
-    background:
-      radial-gradient(circle at 8% 6%, #ffe3ec 0 160px, transparent 161px),
-      radial-gradient(circle at 96% 30%, #e3f6ff 0 140px, transparent 141px),
-      radial-gradient(circle at 4% 78%, #e6f9ef 0 180px, transparent 181px),
-      #fff8ef;
-    /* TikTok の文字・ボタンに隠れないよう、下と右を広めに空ける */
-    padding: 170px 150px 380px 90px;
-    display: flex; flex-direction: column;
-  }
-  .page { position: absolute; top: 70px; left: 90px; font-size: 34px; font-weight: 800; color: #e07a5f; background: #fff; border-radius: 999px; padding: 6px 26px; border: 5px solid #f1e4d6; }
-  .logo { position: absolute; top: 70px; right: 150px; font-size: 34px; font-weight: 800; color: #e07a5f; }
-  h1 { font-size: 96px; line-height: 1.3; margin: 40px 0 30px; font-weight: 800; }
-  h2 { font-size: 76px; line-height: 1.3; margin: 30px 0 30px; font-weight: 800; }
-  .mark { background: linear-gradient(transparent 60%, #ffd166 60%); }
-  .pink { color: #ff6f91; }
-  .green { color: #3f8f55; }
-  p.lead { font-size: 46px; line-height: 1.6; margin: 0 0 30px; font-weight: 700; }
-  .card { background: #fff; border-radius: 48px; border: 6px solid #f1e4d6; box-shadow: 0 12px 0 #f1e4d6; padding: 40px 46px; margin-bottom: 36px; }
-  .card.big { font-size: 46px; font-weight: 800; line-height: 1.55; }
-  .row { display: flex; align-items: center; gap: 30px; }
-  .avatar { width: 380px; }
-  .avatar svg, .plant svg { width: 100%; display: block; }
-  .bubble { position: relative; background: #fff; border-radius: 48px; padding: 34px 40px; font-size: 46px; font-weight: 800; line-height: 1.5; box-shadow: 0 10px 0 #f1e4d6; border: 6px solid #f1e4d6; }
-  .center { text-align: center; }
-  .grow { flex: 1; }
-  ul.check { list-style: none; padding: 0; margin: 0; }
-  ul.check li { font-size: 48px; font-weight: 800; padding: 26px 0; border-bottom: 5px dashed #f1e4d6; display: flex; gap: 24px; align-items: center; }
-  ul.check li:last-child { border: none; }
-  .circle { width: 78px; height: 78px; border-radius: 50%; border: 7px solid #e6d3c0; flex: none; display: flex; align-items: center; justify-content: center; font-size: 50px; color: #fff; }
-  .circle.on { background: #7fd8be; border-color: #5dbf9f; }
-  .coin { color: #c79100; margin-left: auto; font-size: 46px; }
-  .table { width: 100%; border-collapse: collapse; font-size: 46px; font-weight: 800; }
-  .table td { padding: 26px 10px; border-bottom: 5px dashed #f1e4d6; }
-  .table td:last-child { text-align: right; color: #c79100; white-space: nowrap; }
-  .table tr:last-child td { border: none; }
-  .avatars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  .avatars .a { background: #fff; border-radius: 36px; border: 6px solid #f1e4d6; padding: 16px 10px 20px; text-align: center; font-size: 36px; font-weight: 800; }
-  .avatars .a svg { width: 100%; }
-  .plants { display: flex; align-items: flex-end; justify-content: space-between; }
-  .plants div { width: 23%; text-align: center; font-size: 36px; font-weight: 800; }
-  .plants svg { width: 100%; }
-  .arrow { font-size: 60px; color: #e2cdb9; align-self: center; }
-  .rank li { display: flex; align-items: center; gap: 26px; font-size: 48px; font-weight: 800; padding: 16px 30px; margin-bottom: 18px; background: #fff; border-radius: 36px; border: 6px solid #f1e4d6; }
-  .rank { list-style: none; padding: 0; margin: 0; }
-  .rank .n { width: 70px; font-size: 56px; }
-  .rank .av { width: 130px; }
-  .rank .val { margin-left: auto; }
-  .rank li.me { border-color: #ffc2d3; background: #fff1f5; }
-  .tag { display: inline-block; background: #ff8fab; color: #fff; border-radius: 999px; padding: 8px 30px; font-size: 40px; font-weight: 800; margin-bottom: 10px; }
-  .phone { width: 560px; border-radius: 70px; border: 18px solid #5a4636; overflow: hidden; box-shadow: 0 30px 60px rgba(90,70,54,.25); background: #fff; }
-  .phone img { width: 100%; display: block; }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
-  .pill { background: #fff; border-radius: 36px; border: 6px solid #f1e4d6; padding: 30px; font-size: 44px; font-weight: 800; line-height: 1.5; }
-  .pill b { display: block; font-size: 52px; white-space: nowrap; color: #e07a5f; }
-  .cta { background: #ffb4a2; color: #fff; border-radius: 999px; padding: 34px; text-align: center; font-size: 56px; font-weight: 800; box-shadow: 0 14px 0 #e98c77; }
-</style>
+<link rel="stylesheet" href="slides.css">
 </head>
 <body>
 
