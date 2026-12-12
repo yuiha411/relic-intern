@@ -76,3 +76,8 @@
   .model { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-bottom: 30px; }
   .model > div { background: #fff; border-radius: 40px; border: 6px solid #f1e4d6; padding: 34px 20px; text-align: center; font-size: 42px; font-weight: 800; line-height: 1.5; }
   .model b { display: block; font-size: 72px; color: #e07a5f; }
+  .phone-wrap { position: relative; display: flex; justify-content: center; }
+  .phone-wrap .phone { width: 520px; }
+  .callout { position: absolute; background: #fff; border: 5px solid #ffb4a2; border-radius: 28px; padding: 14px 20px; font-size: 32px; font-weight: 800; line-height: 1.4; box-shadow: 0 8px 0 #ffd9cf; z-index: 2; }
+  .callout.c1 { left: -40px; top: 330px; }
+  .callout.c2 { right: -10px; top: 780px; }
