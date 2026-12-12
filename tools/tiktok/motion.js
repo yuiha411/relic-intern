@@ -1,6 +1,7 @@
 // 動画用のアニメーション（university.html?motion で読み込む）
 // すべて Web Animations API で作り、一時停止したまま window.seek(t) で時刻を指定して撮影する
 (function () {
+  const SLOW = 1.6; // 全体の動きをゆっくりにする倍率
   const DUR = { u1: 4.0, u2: 5.0, u3: 4.8, u4: 5.6, u5: 4.8, u6: 4.6, u7: 4.8 };
   const EASE = "cubic-bezier(.2,.9,.25,1)";
   const BOUNCE = "cubic-bezier(.34,1.56,.64,1)";
@@ -9,7 +10,7 @@
 
   function anim(el, frames, delay = 0, dur = 0.5, easing = EASE, extra = {}) {
     if (!el) return;
-    el.animate(frames, { delay: delay * 1000, duration: dur * 1000, easing, fill: "both", ...extra }).pause();
+    el.animate(frames, { delay: delay * 1000 * SLOW, duration: dur * 1000 * SLOW, easing, fill: "both", ...extra }).pause();
   }
   const popUp = (el, d, dur = 0.5) => anim(el, [{ opacity: 0, translate: "0 60px" }, { opacity: 1, translate: "0 0" }], d, dur);
   const pop = (el, d) => anim(el, [{ opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1 }], d, 0.45, BOUNCE);
@@ -133,7 +134,7 @@
 
   window.MOTION = {
     ids: Object.keys(DUR),
-    duration: (id) => DUR[id],
+    duration: (id) => DUR[id] * SLOW,
     // id のスライドだけを表示して、アニメーションを準備する
     show(id) {
       document.getAnimations().forEach(a => a.cancel());
