@@ -81,25 +81,28 @@
   }
 
   // ---- ポイント ----
-  // 提出: 10pt / 期限内: +5 / 24時間以上前に提出: +5 / 連続ボーナス: 2pt×連続日数(最大10)
-  const POINTS = { base: 10, onTime: 5, early: 5, streakPer: 2, streakMax: 10, late: 5 };
+  // 提出: 10 / 期限内: +5 / 24時間以上前: +5 / 3日以上前: さらに+10 / 連続ボーナス: 2×連続日数(最大10日)
+  // 早く終わらせるほど多くのコインがもらえる
+  const POINTS = { base: 10, onTime: 5, early: 5, veryEarly: 10, streakPer: 2, streakMax: 10, late: 5 };
 
   function reward(task, at = new Date(), streakDays = 0) {
     const diff = new Date(task.deadline).getTime() - new Date(at).getTime();
     const onTime = diff >= 0;
     const early = diff >= DAY;
+    const veryEarly = diff >= 3 * DAY;
     const items = [];
     if (onTime) {
       items.push(["提出ボーナス", POINTS.base]);
       items.push(["期限内に提出", POINTS.onTime]);
-      if (early) items.push(["余裕をもって提出", POINTS.early]);
+      if (early) items.push(["1日以上前に提出", POINTS.early]);
+      if (veryEarly) items.push(["3日以上前に提出", POINTS.veryEarly]);
     } else {
       items.push(["遅れても提出えらい！", POINTS.late]);
     }
     const sb = Math.min(streakDays, POINTS.streakMax) * POINTS.streakPer;
     if (streakDays >= 2 && sb > 0) items.push([`${streakDays}日連続ボーナス`, sb]);
     const points = items.reduce((s, [, p]) => s + p, 0);
-    return { points, onTime, early, items };
+    return { points, onTime, early, veryEarly, items };
   }
 
   // ---- 統計 ----
@@ -131,7 +134,6 @@
     { id: "tree", icon: "🌳", name: "木を育てた", desc: "植物が「こぎ」に成長", test: c => c.total >= 10 },
     { id: "fruit", icon: "🍎", name: "実りの木", desc: "植物が最終段階に成長", test: c => c.total >= 30 },
     { id: "dress", icon: "🎀", name: "おしゃれさん", desc: "はじめて着せ替えアイテムを買う", test: c => c.bought >= 1 },
-    { id: "chat", icon: "💬", name: "なかまと交流", desc: "オープンチャットに投稿", test: c => c.posts >= 1 },
   ];
 
   function unlockedAchievements(ctx) {

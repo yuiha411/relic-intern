@@ -2,85 +2,50 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>課題クエスト - 提出管理</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffb4a2" />
+  <title>課題クエスト</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="app-header">
-    <h1>📚 課題クエスト</h1>
-    <p class="today" id="today"></p>
-  </header>
-
-  <main>
-    <!-- 期限警告 -->
-    <section id="alerts" class="alerts" aria-live="polite"></section>
-
-    <!-- 今日提出するべき課題 -->
-    <section class="card">
-      <h2>🔥 今日提出するべき課題</h2>
-      <ul id="today-list" class="task-list"></ul>
-      <p id="today-empty" class="empty">今日締切の課題はありません 🎉</p>
-    </section>
-
-    <!-- 課題登録 -->
-    <section class="card">
-      <h2>➕ 課題を登録</h2>
-      <form id="task-form" class="task-form">
-        <label>
-          <span>課題名 <span class="req">*</span></span>
-          <input type="text" id="title" required maxlength="100" placeholder="例：社会学レポート第3回" />
-        </label>
-        <label>
-          科目名
-          <input type="text" id="subject" maxlength="50" placeholder="例：社会学概論" />
-        </label>
-        <label>
-          <span>提出期限 <span class="req">*</span></span>
-          <input type="datetime-local" id="deadline" required />
-        </label>
-        <button type="submit" class="btn primary">登録する</button>
-      </form>
-    </section>
-
-    <!-- 課題一覧 -->
-    <section class="card">
-      <div class="list-header">
-        <h2>📋 課題一覧</h2>
-        <div class="filters" role="tablist">
-          <button class="filter active" data-filter="active">未提出</button>
-          <button class="filter" data-filter="done">提出済み</button>
-          <button class="filter" data-filter="all">すべて</button>
-        </div>
+  <div class="app">
+    <header class="topbar">
+      <div class="logo">🌱 課題クエスト</div>
+      <div class="hud">
+        <span class="chip coin" title="コイン"><span class="coin-icon">🪙</span><b id="hud-coins">0</b></span>
+        <span class="chip streak" title="連続提出日数">🔥<b id="hud-streak">0</b>日</span>
+        <button class="icon-btn" data-action="open-settings" aria-label="設定">⚙️</button>
       </div>
-      <ul id="all-list" class="task-list"></ul>
-      <p id="all-empty" class="empty">課題はありません</p>
-    </section>
-  </main>
+    </header>
 
-  <template id="task-template">
-    <li class="task">
-      <div class="task-main">
-        <div class="task-title"></div>
-        <div class="task-meta">
-          <span class="task-subject"></span>
-          <span class="task-deadline"></span>
-          <span class="badge"></span>
-        </div>
-      </div>
-      <div class="task-actions">
-        <select class="status-select" aria-label="提出状況">
-          <option value="todo">未着手</option>
-          <option value="doing">作業中</option>
-          <option value="done">提出済み</option>
-        </select>
-        <button class="btn complete">✅ 完了</button>
-        <button class="btn delete" aria-label="削除">🗑</button>
-      </div>
-    </li>
-  </template>
+    <main id="view" class="view"></main>
+
+    <button class="fab" data-action="open-add" aria-label="課題を追加">＋ 課題を追加</button>
+
+    <nav class="tabbar">
+      <button data-tab="home" class="active"><span>🏠</span>ホーム</button>
+      <button data-tab="dress"><span>👕</span>きせかえ</button>
+      <button data-tab="record"><span>🌳</span>きろく</button>
+      <button data-tab="ranking"><span>🏆</span>ランキング</button>
+    </nav>
+  </div>
+
+  <!-- モーダル（課題追加・設定・おめでとう・はじめに） -->
+  <div id="modal" class="modal" hidden>
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast-layer" class="toast-layer" aria-live="polite"></div>
 
   <script src="tasks.js"></script>
+  <script src="game.js"></script>
+  <script src="community.js"></script>
+  <script src="art.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
